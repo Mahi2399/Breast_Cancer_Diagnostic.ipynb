@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="images/banner.svg" alt="banner" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-0b1030?style=for-the-badge&logo=python&logoColor=00f0ff" />
+  <img src="https://img.shields.io/badge/scikit--learn-0b1030?style=for-the-badge&logo=scikitlearn&logoColor=7b61ff" />
+  <img src="https://img.shields.io/badge/XGBoost-0b1030?style=for-the-badge&logo=databricks&logoColor=ff2bd6" />
+</p>
+
 # Breast Cancer Diagnosis: Machine Learning Classification
 
 This project predicts whether a breast tumour is **malignant or benign** from 30 cell-nucleus measurements in the Wisconsin Diagnostic Breast Cancer dataset. It compares seven classification algorithms and tunes the strongest ones.

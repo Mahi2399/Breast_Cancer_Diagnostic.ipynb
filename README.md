@@ -27,7 +27,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 1. **No data leakage:** scaling happens inside each training fold with a scikit-learn `Pipeline`
 2. **Repeated cross-validation:** 5 folds repeated 5 times, giving 25 test scores per model
 3. **Nested tuning:** `GridSearchCV` runs only on the training part of each fold
-4. **Fair comparison:** tuned and untuned models share the same folds, with a corrected 95% confidence interval
+4. **Fair comparison:** models are compared fold by fold on the same test folds, with a corrected 95% confidence interval
 5. **Threshold selection:** the cut-off is chosen on training data to catch at least 98% of cancers
 
 ## Results (mean of 25 test folds)
@@ -42,7 +42,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 | Naive Bayes | 93.8% | 94.3% | 88.7% | 0.988 |
 | Decision Tree | 92.5% | 89.3% | 90.9% | 0.922 |
 
-**No clear winner.** The gap between logistic regression and SVM is far smaller than the spread between test folds.
+**No clear winner between the top two.** On the same 25 test folds, logistic regression was ahead of SVM by 0.35 percentage points, with a 95% interval from -0.70 to 1.41. The interval includes zero, so these data do not show which is better. That is not proof that they are equal.
 
 **Tuning did not help measurably.** Accuracy changed by 0.2 percentage points or less for all four tuned models, and every 95% interval includes zero.
 

@@ -14,6 +14,8 @@ This project predicts whether a breast tumour is **malignant or benign** from 30
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mahi2399/Breast_Cancer_Diagnostic.ipynb/blob/main/Breast_Cancer_Diagnostic.ipynb)
 
+> **Please read first:** this page shows the original version of the project, kept as a record. Its results come from one 80/20 split (114 test samples), and scaling was done before the split. A later check on 25 test folds found no clear winner between logistic regression and SVM, and no measurable gain from tuning. For the current results, see the **[corrected version](corrected-version/README.md)**.
+
 ## Dataset
 
 - **569 patients** and 30 numeric features (radius, texture, perimeter, area, smoothness, concavity and others, each given as a mean, standard error and worst value)

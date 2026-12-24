@@ -26,7 +26,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 
 1. **No data leakage:** scaling happens inside each training fold with a scikit-learn `Pipeline`
 2. **Repeated cross-validation:** 5 folds repeated 5 times, giving 25 test scores per model
-3. **Nested tuning:** `GridSearchCV` runs only on the training part of each fold
+3. **Nested tuning:** all seven models are tuned, and `GridSearchCV` runs only on the training part of each fold
 4. **Fair comparison:** models are compared fold by fold on the same test folds, with a corrected 95% confidence interval
 5. **Threshold selection:** the cut-off is chosen to catch at least 98% of the cancers in the training data, then checked on the test fold
 
@@ -46,7 +46,7 @@ Recall is the share of malignant cases caught. Specificity is the share of benig
 
 **No clear winner between the top two.** On the same 25 test folds, logistic regression was ahead of SVM by 0.35 percentage points, with a 95% interval from -0.70 to 1.41. The interval includes zero, so these data do not show which is better. That is not proof that they are equal.
 
-**We found no measurable gain from tuning.** Accuracy changed by 0.2 percentage points or less for all four tuned models, and every 95% interval includes zero. The intervals still allow a gain of up to about 0.8 points, so a small benefit is not ruled out.
+**We found no measurable gain from tuning.** Across all seven models, the change in mean accuracy ran from -0.2 to +0.7 percentage points, and every 95% interval includes zero. The intervals still allow a gain of about 0.6 points for SVM and up to 3.5 points for the decision tree, so a benefit is not ruled out.
 
 **Lowering the threshold catches more cancers, at a cost** (logistic regression):
 

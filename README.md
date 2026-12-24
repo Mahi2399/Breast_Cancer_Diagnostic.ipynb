@@ -28,7 +28,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 2. **Repeated cross-validation:** 5 folds repeated 5 times, giving 25 test scores per model
 3. **Nested tuning:** `GridSearchCV` runs only on the training part of each fold
 4. **Fair comparison:** models are compared fold by fold on the same test folds, with a corrected 95% confidence interval
-5. **Threshold selection:** the cut-off is chosen on training data to catch at least 98% of cancers
+5. **Threshold selection:** the cut-off is chosen to catch at least 98% of the cancers in the training data, then checked on the test fold
 
 ## Results (mean of 25 test folds)
 
@@ -56,6 +56,8 @@ Recall is the share of malignant cases caught. Specificity is the share of benig
 | False alarms (of 357) | 4.0 | 28.2 |
 | Specificity | 98.9% | 92.1% |
 | Accuracy | 97.7% | 94.2% |
+
+The lower threshold narrowly missed its own target. It was set to catch 98% of cancers, but averaged 97.8% on the test folds, and only 10 of 25 folds reached 98%.
 
 ## Limits
 

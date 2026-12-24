@@ -20,7 +20,7 @@
 <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
 <text x="60" y="78" font-size="15" letter-spacing="5" fill="#00f0ff" opacity="0.85">// PROJECT 07 · MACHINE LEARNING</text>
 <text x="60" y="148" font-size="56" font-weight="800" fill="url(#txt)" filter="url(#glow)">Breast Cancer Diagnosis</text>
-<text x="62" y="192" font-size="22" fill="#c9d1ff" opacity="0.92">7 ML classifiers compared · scored on 25 test folds · Python &amp; scikit-learn</text>
+<text x="62" y="192" font-size="22" fill="#c9d1ff" opacity="0.92">7 ML classifiers compared · best accuracy 97.4% · Python &amp; scikit-learn</text>
 <g fill="#00f0ff"><rect x="62" y="216" width="10" height="10" rx="2"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></rect></g>
 <text x="82" y="226" font-size="14" fill="#8b93c7" letter-spacing="2">SYSTEM ONLINE · DATA → INSIGHT → DECISION</text>
 </g>

@@ -10,46 +10,57 @@
 
 # Breast Cancer Diagnosis: Machine Learning Classification
 
-This project predicts whether a breast tumour is **malignant or benign** from 30 cell-nucleus measurements in the Wisconsin Diagnostic Breast Cancer dataset. It compares seven classification algorithms and tunes the strongest ones.
+This project predicts whether a breast tumour is **malignant or benign** from 30 cell-nucleus measurements in the Wisconsin Diagnostic Breast Cancer dataset. It compares seven classification algorithms and tests whether tuning improves them.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mahi2399/Breast_Cancer_Diagnostic.ipynb/blob/main/Breast_Cancer_Diagnostic.ipynb)
 
 ## Dataset
 
-- **569 patients** and 30 numeric features (radius, texture, perimeter, area, smoothness, concavity and others, each given as a mean, standard error and worst value)
+- **569 samples** (212 malignant, 357 benign) with 30 numeric features: ten nucleus measurements, each given as a mean, standard error and worst value
 - Target: `diagnosis`, either M (malignant) or B (benign)
-- No missing values, after dropping the empty `Unnamed: 32` column and the `id` column
+- No missing values after dropping the empty `Unnamed: 32` column and the `id` column
 
-Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic). Save it as `data.csv` next to the notebook before running it.
+Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic). The notebook reads `data.csv` if it is present, and otherwise loads the same data from scikit-learn.
 
-## Workflow
+## Method
 
-1. **Exploratory analysis:** class balance and a feature correlation heatmap
-2. **Preprocessing:** label encoding (M → 1, B → 0) and feature scaling (z-score standardisation, with min-max normalisation shown for comparison)
-3. **Train/test split:** 80/20 stratified split, with 455 training and 114 test samples
-4. **Modelling:** seven classifiers compared on the same test set
-5. **Hyperparameter tuning:** `GridSearchCV` with 5-fold cross-validation (81 parameter combinations) for Random Forest and XGBoost
-6. **Evaluation:** accuracy, precision, recall, F1, ROC-AUC, ROC curves and confusion matrices
+1. **No data leakage:** scaling happens inside each training fold with a scikit-learn `Pipeline`
+2. **Repeated cross-validation:** 5 folds repeated 5 times, giving 25 test scores per model
+3. **Nested tuning:** `GridSearchCV` runs only on the training part of each fold
+4. **Fair comparison:** tuned and untuned models share the same folds, with a corrected 95% confidence interval
+5. **Threshold selection:** the cut-off is chosen on training data to catch at least 98% of cancers
 
-## Results (test set, 114 patients)
+## Results (mean of 25 test folds)
 
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|-------|---------:|----------:|-------:|---:|--------:|
-| **SVM (RBF kernel)** | **97.4%** | **100%** | 92.9% | **0.963** | 0.995 |
-| Logistic Regression | 96.5% | 97.5% | 92.9% | 0.951 | **0.996** |
-| Random Forest | 96.5% | 100% | 90.5% | 0.950 | 0.994 |
-| XGBoost | 96.5% | 100% | 90.5% | 0.950 | 0.994 |
-| K-Nearest Neighbours | 94.7% | 97.4% | 88.1% | 0.925 | 0.980 |
-| Decision Tree | 93.0% | 90.5% | 90.5% | 0.905 | 0.925 |
-| Naive Bayes | 92.1% | 92.3% | 85.7% | 0.889 | 0.989 |
+| Model | Accuracy | Precision | Recall | ROC-AUC |
+|-------|---------:|----------:|-------:|--------:|
+| Logistic Regression | 97.7% | 98.1% | 95.7% | 0.995 |
+| SVM (RBF kernel) | 97.4% | 97.5% | 95.5% | 0.995 |
+| XGBoost | 96.9% | 96.6% | 95.2% | 0.993 |
+| K-Nearest Neighbours | 96.5% | 98.3% | 92.2% | 0.989 |
+| Random Forest | 95.9% | 95.8% | 93.2% | 0.990 |
+| Naive Bayes | 93.8% | 94.3% | 88.7% | 0.988 |
+| Decision Tree | 92.5% | 89.3% | 90.9% | 0.922 |
 
-After grid-search tuning, **Random Forest** and **XGBoost** both improved to **97.4% accuracy**, the same as SVM.
+**No clear winner.** The gap between logistic regression and SVM is far smaller than the spread between test folds.
 
-**Interpretation:** SVM and the tuned ensemble models made **no false-positive malignant predictions** (precision 100%) and missed only 3 of 42 malignant cases. In a medical screening setting, recall on malignant cases matters most, because a missed cancer costs far more than a false alarm. Further work should therefore tune the decision threshold for recall, not just accuracy.
+**Tuning did not help measurably.** Accuracy changed by 0.2 percentage points or less for all four tuned models, and every 95% interval includes zero.
+
+**Lowering the threshold catches more cancers, at a cost** (logistic regression):
+
+| | Default threshold | Lower threshold |
+|---|---:|---:|
+| Missed cancers (of 212) | 9.0 | 4.6 |
+| False alarms (of 357) | 4.0 | 28.2 |
+| Accuracy | 97.7% | 94.2% |
+
+## Limits
+
+The data come from one source and there is no external validation. These results describe a benchmark dataset and do not show that a model is ready for clinical use.
 
 ## Tools
 
-Python · pandas · NumPy · scikit-learn · XGBoost · Matplotlib · Seaborn · Google Colab
+Python · pandas · NumPy · scikit-learn · XGBoost · Matplotlib · Google Colab
 
 ---
 **Author:** Md. Ridwanul Kabir Mahi, BBA (MIS), BRAC University

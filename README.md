@@ -44,7 +44,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 
 **No clear winner between the top two.** On the same 25 test folds, logistic regression was ahead of SVM by 0.35 percentage points, with a 95% interval from -0.70 to 1.41. The interval includes zero, so these data do not show which is better. That is not proof that they are equal.
 
-**Tuning did not help measurably.** Accuracy changed by 0.2 percentage points or less for all four tuned models, and every 95% interval includes zero.
+**We found no measurable gain from tuning.** Accuracy changed by 0.2 percentage points or less for all four tuned models, and every 95% interval includes zero. The intervals still allow a gain of up to about 0.8 points, so a small benefit is not ruled out.
 
 **Lowering the threshold catches more cancers, at a cost** (logistic regression):
 

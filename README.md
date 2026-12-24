@@ -32,15 +32,17 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 
 ## Results (mean of 25 test folds)
 
-| Model | Accuracy | Precision | Recall | ROC-AUC |
-|-------|---------:|----------:|-------:|--------:|
-| Logistic Regression | 97.7% | 98.1% | 95.7% | 0.995 |
-| SVM (RBF kernel) | 97.4% | 97.5% | 95.5% | 0.995 |
-| XGBoost | 96.9% | 96.6% | 95.2% | 0.993 |
-| K-Nearest Neighbours | 96.5% | 98.3% | 92.2% | 0.989 |
-| Random Forest | 95.9% | 95.8% | 93.2% | 0.990 |
-| Naive Bayes | 93.8% | 94.3% | 88.7% | 0.988 |
-| Decision Tree | 92.5% | 89.3% | 90.9% | 0.922 |
+| Model | Accuracy | Precision | Recall | Specificity | ROC-AUC |
+|-------|---------:|----------:|-------:|------------:|--------:|
+| Logistic Regression | 97.7% | 98.1% | 95.7% | 98.9% | 0.995 |
+| SVM (RBF kernel) | 97.4% | 97.5% | 95.5% | 98.5% | 0.995 |
+| XGBoost | 96.9% | 96.6% | 95.2% | 97.9% | 0.993 |
+| K-Nearest Neighbours | 96.5% | 98.3% | 92.2% | 99.0% | 0.989 |
+| Random Forest | 95.9% | 95.8% | 93.2% | 97.5% | 0.990 |
+| Naive Bayes | 93.8% | 94.3% | 88.7% | 96.8% | 0.988 |
+| Decision Tree | 92.5% | 89.3% | 90.9% | 93.4% | 0.922 |
+
+Recall is the share of malignant cases caught. Specificity is the share of benign cases correctly identified.
 
 **No clear winner between the top two.** On the same 25 test folds, logistic regression was ahead of SVM by 0.35 percentage points, with a 95% interval from -0.70 to 1.41. The interval includes zero, so these data do not show which is better. That is not proof that they are equal.
 
@@ -52,6 +54,7 @@ Source: [Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository](
 |---|---:|---:|
 | Missed cancers (of 212) | 9.0 | 4.6 |
 | False alarms (of 357) | 4.0 | 28.2 |
+| Specificity | 98.9% | 92.1% |
 | Accuracy | 97.7% | 94.2% |
 
 ## Limits
